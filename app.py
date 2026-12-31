@@ -1,12 +1,10 @@
-"""Run TravelEx Insights from the project root: `python app.py`"""
+"""TravelEx Insights: run with `python app.py` or import `app:app`."""
 import os
-from pathlib import Path
-import sys
+from importlib import import_module
 
-_app_dir = Path(__file__).resolve().parent / "travelex-insights"
-sys.path.insert(0, str(_app_dir))
-
-from app import app  # noqa: E402
+# Both files are named app.py. Load the inner module by its qualified name
+# so Flask CLI and WSGI imports never resolve this wrapper as the inner app.
+app = import_module("travelex-insights.app").app
 
 if __name__ == "__main__":
     # Default 5001: macOS often reserves 5000 for AirPlay Receiver.
